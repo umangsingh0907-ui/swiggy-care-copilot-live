@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swiggy Care Copilot · Student demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f4;color:#26241f;font:16px/1.5 system-ui}main{max-width:800px;margin:auto;padding:4vh 5%}header,form,nav{display:flex;align-items:center;gap:12px}header{justify-content:space-between}b{font-size:18px;letter-spacing:-.6px}i{background:#ff5900;color:white;padding:6px 10px;border-radius:11px;margin-right:7px;font-style:normal}a{color:inherit;font-size:14px}section{background:white;border:1px solid #e5e2dc;padding:clamp(16px,4vw,34px);border-radius:26px;margin:36px 0 16px;box-shadow:0 8px 38px #44260708}small{color:#726e67}h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.7px;line-height:1.1;margin:14px 0}nav{flex-wrap:wrap;gap:8px;margin:24px 0}button,input{font:inherit;border-radius:14px;padding:13px;border:1px solid #ded9d1;background:white}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#f60}form{margin-top:22px}input{min-width:0;flex:1}form button{background:#c43f00;color:white;border-color:transparent}p{padding:13px 16px;border-radius:17px;background:#f4f2ee;width:fit-content;max-width:92%;overflow-wrap:anywhere}.you{margin-left:auto;background:#ffebdb}button:disabled{opacity:.55}footer{text-align:center;font-size:13px;color:#746d65}
+</style><main><header><b><i>S</i> Swiggy Care Copilot</b><a href="/docs">API docs ↗</a></header>
+<section><small>STUDENT DEMO &nbsp; / &nbsp; SYNTHETIC ORDERS</small><h1>How can I help?</h1>Ask about a sample order, refunds or delivery benefits.
+<nav><button>My order ORD000266 was late</button><button>How long does a card refund take?</button><button>Do Gold members get free delivery?</button></nav>
+<div id="chat" aria-live="polite"></div>
+<form><input aria-label="Message" maxlength="500" placeholder="Type your question…" required><button>Send ↑</button></form></section>
+<footer>Independent project · No real orders or payments · Avoid personal details<br>Refresh to start a new chat.</footer></main>
+<script>
+const form=document.querySelector('form'),input=document.querySelector('input'),session_id=crypto.randomUUID(),chat=document.querySelector('#chat');
+function bubble(t,c=''){let p=document.createElement('p');p.className=c;p.textContent=t;chat.append(p);p.scrollIntoView({block:'nearest'});return p}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{input.value=b.textContent;form.requestSubmit()});
+form.onsubmit=async e=>{e.preventDefault();let message=input.value.trim();if(!message||input.disabled)return;
+input.value='';bubble(message,'you');let reply=bubble('Checking…');document.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+try{let r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,session_id})});if(!r.ok)throw Error();reply.textContent=(await r.json()).answer}
+catch{reply.textContent='Could not reach the copilot. Please try again.'}
+finally{document.querySelectorAll('button,input').forEach(b=>b.disabled=false);input.focus();reply.scrollIntoView({block:'nearest'})}}
+</script></html>
