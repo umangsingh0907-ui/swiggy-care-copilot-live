@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23ed5014'/%3E%3Cpath d='M11 10v11a9 9 0 0 0 18 0V10' fill='none' stroke='white' stroke-width='5'/%3E%3C/svg%3E"><title>UGP3ICE | Menu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24251e;background:#f7f6f1;font:15px/1.5 system-ui}header{background:white;border-bottom:1px solid #dddcd4}main,.bar,footer{width:min(1100px,92%);margin:auto}.bar,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,.spread{justify-content:space-between}.bar{padding:20px 0}b.logo{font-size:21px;letter-spacing:-1px}.logo i{background:#fc581b;color:white;padding:7px 12px;border-radius:13px;margin-right:6px}button,input,select{font:inherit;padding:11px 15px;border-radius:12px;border:1px solid #dcdcd4;background:#fff;color:inherit;max-width:100%}input,select{width:100%;margin:5px 0 14px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover,.selected{border-color:#e45619;box-shadow:0 0 0 1px #e45619}button:disabled{opacity:.6}nav{gap:2px}nav button{border:0;padding:10px 12px}nav .active,.primary{background:#c33b09;color:white;border-color:transparent}.hero{background:#173f34;color:white;padding:28px 32px;margin:25px 0;border-radius:24px}.hero button{color:#173f34}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.15}h2{letter-spacing:-.8px;font-size:23px}small,label,footer{color:#686961;font-size:13px}.hero small{color:#d0e6b8;letter-spacing:2px;font-weight:700;display:block;margin-bottom:10px}.layout{display:grid;grid-template-columns:1.9fr 1fr;gap:24px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.panel,.dish{background:white;border:1px solid #e3e2da;border-radius:20px;padding:21px;margin-bottom:16px}.dish{margin:0;text-align:left;padding:12px;min-width:0}.dish.selected{border-color:#e45619}.pic{text-align:center;border-radius:13px;font-size:54px;padding:10px;margin-bottom:10px;background:#fff0d6}.dish:nth-child(3n+2) .pic{background:#fbe4d9}.dish:nth-child(3n) .pic{background:#e4eddc}.dish strong{display:block;font-size:17px;margin:3px 0 9px}aside{align-self:start}.pill{background:#e1f1e6;color:#185741;padding:5px 10px;border-radius:9px;font-size:13px;font-weight:650}.wide{width:100%}hr{border:none;border-top:1px solid #eee;margin:16px 0}footer{padding:22px 0 36px}.msg{padding:12px 16px;border-radius:16px;background:#f1f2ed;max-width:85%;width:fit-content;overflow-wrap:anywhere}.mine{background:#ffe5d8;margin-left:auto}#messages{max-height:42vh;overflow:auto;margin:16px 0}.line{display:flex;gap:8px}.line input{margin:0;min-width:0}.line button{flex-shrink:0}#alert{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:min(92%,550px);background:#24251e;color:white;padding:14px 22px;border-radius:12px;z-index:4}section[hidden],div[hidden]{display:none}article{overflow-wrap:anywhere}.progress{display:flex;gap:5px;margin:16px 0}.progress span{background:#eee;height:6px;border-radius:6px;flex:1}.progress .done{background:#198254}a{color:#953807}@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:20px}.bar{gap:14px}nav{width:100%;justify-content:space-between}nav button{padding:9px;font-size:13px}.grid{gap:9px}.dish strong{font-size:15px}.panel{padding:17px}.pic{font-size:45px}}
+</style>
+<header><div class="bar"><b class="logo"><i>U</i> UGP3ICE</b><nav><button data-tab="food">Menu</button><button data-tab="track">My orders</button><button data-tab="chat">Support</button><button data-tab="admin">Admin</button><button id="exit">Log out</button></nav></div></header>
+<main><section id="food"><div class="hero row spread"><div><small>UGP3ICE</small><h1>What's for dinner?</h1>Choose a dish or try a completed order. </div><button id="sample">⚄ &nbsp; Generate Order</button></div>
+<div class="layout"><div><h2>Pick a dish</h2><div class="grid" id="dishes"></div></div>
+<aside class="panel" id="checkout"><h2>Your order</h2><div id="choice"></div><hr><form id="place">
+<label>Nickname<input name="alias" maxlength="32" pattern="[A-Za-z][A-Za-z .\-]*" required value="Guest"></label>
+<label>City<input name="city" required maxlength="40" value="Bhubaneswar"></label>
+<div class="grid"><label>Quantity<input type="number" name="qty" required min="1" max="10" value="1"></label><label>Payment<select name="payment"></select></label></div>
+<div class="row spread"><b>Total</b><h2 id="total"></h2></div><button class="primary wide">Place Order →</button></form></aside></div></section>
+<section hidden id="track"><div class="hero"><small>ORDER TRACKING</small><h1>My orders</h1>New orders stay in Preparing until an admin updates them.</div>
+<form id="find" class="line panel"><input required pattern="[Oo][Rr][Dd][0-9]{6}" placeholder="Enter your ID, e.g. ORD004001" aria-label="Order ID"><button>Track</button></form>
+<div class="row spread"><h2>Recent orders</h2><button id="refresh">Refresh</button></div><p><small>Orders are linked to your account. Use Support for the 4,000 sample IDs.</small></p><div id="list"></div></section>
+<section id="chat" hidden><div class="hero"><small>UGP3ICE • SUPPORT</small><h1>How can I help?</h1>Ask about an order or a delivery policy.</div>
+<div class="panel"><div class="row spread"><select style="width:auto;max-width:100%;margin:0" aria-label="Policy shortcuts" id="questions"></select><button id="clear">Clear chat</button></div><div id="messages" aria-live="polite"></div><form class="line" id="send"><input placeholder="Ask a question…" aria-label="Question" required maxlength="500"><button class="primary">Send</button></form><small>PostgreSQL saves up to 12 exchanges. Inactive chats expire on the next chat request after 24 hours.</small></div></section>
+<section id="admin" hidden><div class="hero"><small>UGP3ICE • ADMIN</small><h1>Order management</h1>Dispatch meals, record delivery time and resolve tickets.</div><form class="panel line" id="login"><input type="password" required placeholder="Admin key" aria-label="Admin key"><button class="primary">Sign in</button></form><div id="console" hidden><div class="row spread panel"><b id="stats"></b><button id="reload">Refresh</button><button id="logout">Sign out</button></div><small>Up to 100 orders • Open tickets and active deliveries first</small><div id="queue"></div></div></section>
+<div id="alert" role="status" hidden></div></main>
+<footer>UGP3ICE · No real payments or deliveries. Avoid personal details. <span id="storage"></span> · <a href="/docs">API docs</a></footer>
+<script>
+const $=s=>document.querySelector(s), money=n=>'₹'+n, esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let menu=[],item=0,key='',timer,session_id=sessionStorage.careId ||= crypto.randomUUID();
+function notice(t){$('#alert').hidden=false;$('#alert').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#alert').hidden=true,5000)}
+async function api(path,data,admin=false){
+ let r=await fetch(path,{method:data?'POST':'GET',cache:'no-store',headers:{'Content-Type':'application/json',...(admin?{'X-Admin-Key':key}:{})},body:data?JSON.stringify(data):undefined});
+ if(r.status===401){location.replace("/");throw Error("Sign in again")} let obj=await r.json();if(!r.ok)throw Error(typeof obj.detail==='string'?obj.detail:'Check the form values and try again.');return obj
+}
+window.onunhandledrejection=e=>notice(e.reason.message||'Please retry');
+async function busy(button,work){if(button.disabled)return;button.disabled=true;try{await work()}finally{button.disabled=false}}
+function tab(id){document.title='UGP3ICE | '+({food:'Menu',track:'My orders',chat:'Support',admin:'Admin'})[id];document.querySelectorAll('section').forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('nav button[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0);if(id==='track')load()}
+document.querySelectorAll('nav button[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
+function choose(i){item=i;document.querySelectorAll('.dish').forEach((b,j)=>b.classList.toggle('selected',i===j));$('#choice').textContent=menu[i][1]+' · '+menu[i][3]+' min';$('#total').textContent=money(menu[i][2]*Number($('#place').elements.qty.value))}
+$('#place').elements.qty.oninput=()=>choose(item);
+async function load(){
+ const s=await api('/store');$('#storage').textContent=s.storage;
+ if(!menu.length){menu=s.menu;$('#place').elements.payment.innerHTML=s.payments.map(p=>'<option>'+p+'</option>').join('');
+ $('#dishes').innerHTML=menu.map(([r,f,p,m,icon],i)=>'<button class="dish"><div class="pic">'+icon+'</div><small>'+r+'</small><strong>'+f+'</strong><div class="row spread">'+money(p)+'<small>'+m+' min</small></div></button>').join('');
+ document.querySelectorAll('.dish').forEach((b,i)=>b.onclick=()=>{choose(i);if(innerWidth<761)$('#checkout').scrollIntoView({behavior:'smooth'})});choose(0)}
+ $('#list').innerHTML=s.orders.map(o=>card(o,false)).join('')||'<div class="panel">Your orders will appear here. Choose Menu to begin.</div>'
+}
+function placed(o){tab('track');notice('Order created · '+o.id)}
+$('#place').onsubmit=e=>{e.preventDefault();const f=e.target;busy(f.querySelector('button'),async()=>placed(await api('/orders',{...Object.fromEntries(new FormData(f)),qty:Number(f.elements.qty.value),item})))};
+$('#sample').onclick=e=>busy(e.currentTarget,async()=>placed(await api('/sample-order',{})));
+$('#refresh').onclick=load;
+$('#find').onsubmit=async e=>{e.preventDefault();let o=await api('/orders/'+$('#find input').value.trim().toUpperCase());$('#list').innerHTML=card(o,false)};
+function card(o,admin){
+ const btn=(id,t)=>'<button data-action="'+id+'">'+t+'</button>',stage=['Preparing','Out for delivery','Delivered'].indexOf(o.status);
+ let tools=admin?(stage===0?btn('dispatch','Dispatch'):stage===1?btn('deliver','Mark delivered'):''):(btn('ask','Ask support')+(stage===0?btn('cancel','Cancel order'):'')+(stage===2?btn('rate','Rate meal'):'')+(!o.issue||o.resolution?btn('issue','Raise ticket'):''));
+ if(admin&&o.issue&&!o.resolution)tools+=btn('resolve','Resolve ticket');
+ return '<article class="panel" data-id="'+o.id+'"><div class="row spread"><h3>'+o.id+'</h3><span class="pill">'+o.status+'</span></div><b>'+o.food+' × '+o.qty+' · '+money(o.total)+'</b><br><small>'+o.restaurant+' · '+esc(o.alias)+' · '+esc(o.city)+' · '+o.payment+' · '+new Date(o.created*1000).toLocaleString()+'</small><div class="progress">'+[0,1,2].map(n=>'<span class="'+(n<=stage?'done':'')+'"></span>').join('')+'</div><p>Promised '+o.eta+' min'+(stage===2?' · Actual '+o.actual+' min · Delay '+o.delay+' min · Compensation '+money(o.credit):'')+(o.rating?' · '+o.rating+'/5 ★':'')+'</p>'+(o.issue?'<p>Ticket · '+esc(o.issue)+'<br><b>'+esc(o.resolution||'Open')+'</b></p>':'')+'<div class="row">'+tools+'</div></article>'
+}
+async function manage(){let d=await api('/manage',null,true);$('#login').hidden=true;$('#console').hidden=false;$('#stats').textContent=d.count+' orders · '+money(d.sales)+' delivered · Rating '+(d.rating||'—');$('#queue').innerHTML=d.orders.map(o=>card(o,true)).join('')}
+$('#login').onsubmit=async e=>{e.preventDefault();key=$('#login input').value;$('#login').reset();await manage()};
+$('#reload').onclick=manage;$('#logout').onclick=()=>{key='';$('#console').hidden=true;$('#login').hidden=false;$('#queue').replaceChildren()};
+for(const area of ['list','queue'])$('#'+area).onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;let id=b.closest('article').dataset.id,action=b.dataset.action,data={action},admin=area==='queue';
+ if(action==='ask'){tab('chat');$('#send input').value='Track '+id;$('#send').requestSubmit();return}
+ if(action==='cancel'&&!confirm('Cancel '+id+'?'))return;
+ if(action==='deliver'){let t=prompt('Total delivery minutes (1–1440). Leave empty for elapsed time.');if(t===null)return;if(t)data.minutes=Number(t)}
+ if(action==='rate'){let t=prompt('Stars from 1 to 5');if(!t)return;data.stars=Number(t)}
+ if(action==='issue'||action==='resolve'){data.note=prompt(action==='issue'?'Describe the issue. Avoid private details.':'Write a resolution for the customer.');if(!data.note)return}
+ busy(b,async()=>{await api((admin?'/manage/':'/orders/')+id,data,admin);await(admin?manage():load());notice(id+' updated')})
+};
+const questions=['Choose a support topic','What is the compensation for late delivery?','How long does a card refund take?','What if an item is missing?','My food is cold','My payment failed but money was deducted','What is the cash on delivery limit?','What is the cancellation fee after the restaurant accepts?','Can I use two promo codes next time?','How do I change my registered mobile number?','The app freezes on the cart page','Do Gold members get free delivery?','When is an unresolved complaint escalated?'];
+$('#questions').innerHTML=questions.map(q=>'<option>'+q+'</option>').join('');
+$('#questions').onchange=e=>{if(e.target.selectedIndex){$('#send input').value=e.target.value;e.target.selectedIndex=0;$('#send').requestSubmit()}};
+function bubble(t,mine=false){let n=document.createElement('p');n.className='msg'+(mine?' mine':'');n.textContent=t;$('#messages').append(n);$('#messages').scrollTop=1e6}
+$('#send').onsubmit=e=>{e.preventDefault();let input=$('#send input'),message=input.value.trim();if(!message)return;busy($('#send button'),async()=>{input.value='';bubble(message,true);try{bubble((await api('/ask',{session_id,message})).answer)}catch{bubble('Unable to reach support. Please retry.')}})};
+$('#clear').onclick=async()=>{await api('/clear-chat',{session_id});$('#messages').replaceChildren();session_id=sessionStorage.careId=crypto.randomUUID()};
+$('#exit').onclick=async()=>{await api('/auth/logout',{});sessionStorage.removeItem('careId');location.replace('/')};
+window.onpageshow=e=>{if(e.persisted)location.reload()};
+tab('food');load().then(async()=>{for(let [q,a] of await api('/chat-history',{session_id})){bubble(q,true);bubble(a)}});
+</script></html>
