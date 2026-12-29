@@ -1,14 +1,16 @@
 # Swiggy Care Copilot · Web app
 
-**[Open live demo ↗](https://swiggy-care-copilot-live-1.onrender.com)** · [Run locally](#run-locally)
+**[Open live demo · UGP3ICE ↗](https://swiggy-care-copilot-live-1.onrender.com)** · [Run locally](#run-locally)
 
 **Food delivery support simulator** · FastAPI · ONNX Runtime · JavaScript
+
+Render may take about a minute to wake up. The hosted demo opens on the **UGP3ICE** sign-in page. New visitors can choose **New here? Create account**. Use a unique demo password because the app has no password recovery.
 
 Place a simulated order, track its progress and ask for help in the same browser. The app uses [TF-IDF and logistic regression](ordersapp/live_text.py) for ticket routing and a policy handbook to answer support questions.
 
 [Order interface](ordersapp/index.html) · [API routes](ordersapp/app.py) · [Training and evaluation](https://github.com/umangsingh0907-ui/swiggy-care-copilot)
 
-## Try the order flow
+## Try the order flow locally
 
 1. Start the order app using the commands below and open [the local storefront](http://127.0.0.1:8000/).
 2. Choose a dish under **Menu**, click **Place demo order** and copy its order ID.
