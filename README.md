@@ -2,13 +2,33 @@
 
 **[Open live demo · UGP3ICE ↗](https://swiggy-care-copilot-live-1.onrender.com)** · [Run locally](#run-locally)
 
-**Food delivery support simulator** · FastAPI · ONNX Runtime · JavaScript
+**Food delivery support simulator** · FastAPI · PostgreSQL · ONNX Runtime · JavaScript
 
 Render may take about a minute to wake up. The hosted demo opens on the **UGP3ICE** sign-in page. New visitors can choose **New here? Create account**. Use a unique demo password because the app has no password recovery.
 
 Place a simulated order, track its progress and ask for help in the same browser. The app uses [TF-IDF and logistic regression](ordersapp/live_text.py) for ticket routing and a policy handbook to answer support questions.
 
 [Order interface](ordersapp/index.html) · [API routes](ordersapp/app.py) · [Training and evaluation](https://github.com/umangsingh0907-ui/swiggy-care-copilot)
+
+<details>
+<summary>Hosted demo screenshots · Sign in and create an account</summary>
+
+![UGP3ICE sign-in and registration screens](https://raw.githubusercontent.com/umangsingh0907-ui/umangsingh0907-ui/main/demo.svg)
+
+</details>
+
+## Database design
+
+I designed and implemented the PostgreSQL database for Swiggy Care Copilot. The order app keeps the original dataset separate from orders that visitors place, so a demo session leaves the training examples intact.
+
+| Table | Purpose | Implementation |
+| --- | --- | --- |
+| `care_orders` | Load 4,000 synthetic orders and look up an order by ID | [Bulk import and row count check](ordersapp/care_db.py) |
+| `demo_orders` | Track new orders, delivery state, issues and ratings | [Index on owner and creation time](ordersapp/orders.py) |
+| `demo_counter` | Allocate IDs for new demo orders | [Order creation](ordersapp/orders.py) |
+| `care_chats` | Save the latest 12 history entries per session as JSONB | [Conversation storage](ordersapp/care_db.py) |
+
+When a conversation opens, the app removes chats inactive for more than 24 hours. A transaction lock keeps simultaneous updates to the same conversation in sequence.
 
 ## Try the order flow locally
 
