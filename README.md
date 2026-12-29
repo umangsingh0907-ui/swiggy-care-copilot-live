@@ -1,70 +1,46 @@
-# Swiggy Care Copilot
+# Swiggy Care Copilot · Web app
 
-## Overview
-Swiggy Care Copilot is an end-to-end Python system that predicts order refund risk, triages incoming care tickets into six operational queues, retrieves grounded answers from the Care Policy Handbook, wraps all capabilities in a tool-using agent with session memory, and serves the system locally via FastAPI.
+**Food delivery support simulator** · FastAPI · ONNX Runtime · JavaScript
 
-## Setup
+Place a simulated order, track its progress and ask for help in the same browser. The app uses [TF-IDF and logistic regression](ordersapp/live_text.py) for ticket routing and uses a policy handbook to answer support questions.
+
+[Order interface](ordersapp/index.html) · [API routes](ordersapp/app.py) · [Training and evaluation](https://github.com/umangsingh0907-ui/swiggy-care-copilot)
+
+## Try the order flow
+
+1. Start the order app using the commands below and open [the local storefront](http://127.0.0.1:8000/).
+2. Choose a dish under **Menu**, click **Place demo order** and copy its order ID.
+3. Open **Support** and ask about that order. Try *“What should I do if an item is missing?”*
+4. Open [the API explorer](http://127.0.0.1:8000/docs) to inspect the order, chat and ticket routes.
+
+Use fictional details. This is an independent student simulation with no real purchases.
+
+## Run locally
+
+From the repository root, activate a Python 3.12 virtual environment and run these commands. The model download needs internet access.
+
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+cd ordersapp
+python -m pip install -r requirements-live.txt
+python download_model.py
+python -m uvicorn live:app --host 127.0.0.1 --port 8000
 ```
 
-## How to reproduce
-Run these commands in order from the repository root:
-```bash
-python src/generate_data.py
-python src/data.py
-python src/features.py
-python src/train.py
-python src/text.py
-python src/rag.py
-python src/agent.py
-pytest -q
-uvicorn app:app --host 127.0.0.1 --port 8000
-```
+By default, [demo orders](ordersapp/orders.py) use a local SQLite file. For PostgreSQL storage, set `DATABASE_URL` in the environment before startup. Check [database status](http://127.0.0.1:8000/db-status) to see whether the [database integration](ordersapp/care_db.py) is enabled.
 
-## Repository layout
-```text
-├── README.md
-├── requirements.txt
-├── app.py
-├── data/
-│   ├── raw/                  # orders.csv, tickets.csv, policies.md
-│   └── processed/            # orders_clean.csv, orders_features.csv, orders_model.csv, customer_segments.csv, policy_store.json
-├── notebooks/
-├── src/
-│   ├── generate_data.py
-│   ├── data.py
-│   ├── features.py
-│   ├── segments.py
-│   ├── train.py
-│   ├── predict.py
-│   ├── text.py
-│   ├── rag.py
-│   ├── llm.py
-│   ├── tools.py
-│   ├── memory.py
-│   └── agent.py
-├── models/
-│   ├── segmenter.pkl
-│   ├── model_v1.pkl
-│   ├── model_v2.pkl
-│   ├── ticket_tfidf_v1.pkl
-│   ├── ticket_mlp_v1.pt
-│   └── model_registry.md
-├── prompts/
-│   └── system_prompt.md
-└── docs/
-    ├── data_audit.md
-    ├── eda_findings.md
-    ├── modelling_report.md
-    ├── text_report.md
-    ├── rag_report.md
-    ├── agent_report.md
-    └── api_log.md
-```
+## Which folder should I use?
+
+| Starting directory | Entry point | What it serves |
+| --- | --- | --- |
+| [ordersapp/](ordersapp/) | [live:app](ordersapp/live.py) | Storefront, order tracking, chat history and support tools |
+| Repository root | [live:app](live.py) | Standalone support interface and prediction tools |
+| Repository root | [app:app](app.py) | API only |
+
+The root [Render configuration](render.yaml) starts the standalone interface. To serve the storefront, set the service root to `ordersapp` and run the install, model download and start commands there. On Render, bind Uvicorn to `0.0.0.0` and use `--port $PORT`.
+
+## Training reference
+
+The following notes document the original training environment and its results. The web app uses a quantized model. For the full training workflow, see the [model repository](https://github.com/umangsingh0907-ui/swiggy-care-copilot).
 
 ## Versions used
 - Python: `3.10.4`
