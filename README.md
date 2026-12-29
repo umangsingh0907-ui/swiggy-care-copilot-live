@@ -1,8 +1,10 @@
 # Swiggy Care Copilot · Web app
 
+**[Open live demo ↗](https://swiggy-care-copilot-live-1.onrender.com)** · [Run locally](#run-locally)
+
 **Food delivery support simulator** · FastAPI · ONNX Runtime · JavaScript
 
-Place a simulated order, track its progress and ask for help in the same browser. The app uses [TF-IDF and logistic regression](ordersapp/live_text.py) for ticket routing and uses a policy handbook to answer support questions.
+Place a simulated order, track its progress and ask for help in the same browser. The app uses [TF-IDF and logistic regression](ordersapp/live_text.py) for ticket routing and a policy handbook to answer support questions.
 
 [Order interface](ordersapp/index.html) · [API routes](ordersapp/app.py) · [Training and evaluation](https://github.com/umangsingh0907-ui/swiggy-care-copilot)
 
