@@ -10,6 +10,8 @@ Place a simulated order, track its progress and ask for help in the same browser
 
 [Order interface](ordersapp/index.html) · [API routes](ordersapp/app.py) · [Training and evaluation](https://github.com/umangsingh0907-ui/swiggy-care-copilot)
 
+[![UGP3ICE menu, order tracking and support chat](https://raw.githubusercontent.com/umangsingh0907-ui/umangsingh0907-ui/main/inside.svg)](https://swiggy-care-copilot-live-1.onrender.com/)
+
 <details>
 <summary>Hosted demo screenshots · Sign in and create an account</summary>
 
